@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | CareerNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="jobs-page">
+
+
+    <header class="jobs-nav">
+
+        <a href="/" class="brand">
+
+            <div class="brand-logo">
+                CN
+            </div>
+
+            <div>
+
+                <strong>CareerNest</strong>
+
+                <small>
+                    Student Career Portal
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <div class="nav-menu">
+
+            <a href="/">Home</a>
+
+            <a href="/jobs" class="selected">
+                Find Jobs
+            </a>
+
+            {% if session.get("user_id") %}
+
+            <a href="/post-job">
+                Post Opportunity
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+            {% else %}
+
+            <a href="/login">
+                Login
+            </a>
+
+            <a href="/register" class="nav-button">
+                Register
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <section class="jobs-search-hero">
+
+        <div class="search-content">
+
+            <span class="search-label">
+                CAREER OPPORTUNITIES
+            </span>
+
+            <h1>
+                Find the work
+                <span>you were made for.</span>
+            </h1>
+
+            <p>
+                Search internships, fresher roles and full-time
+                opportunities by role, company, skill or location.
+            </p>
+
+
+            <div class="big-search-box">
+
+                <form method="GET" action="/jobs">
+
+                    <div class="search-input">
+
+                        <span>🔍</span>
+
+                        <input type="text" name="search" value="{{ search }}"
+                            placeholder="What are you looking for? e.g. Python, AI, TCS, Data Science...">
+
+                    </div>
+
+
+                    <div class="search-input location-input">
+
+                        <span>📍</span>
+
+                        <input type="text" name="location" value="{{ location }}" placeholder="Location e.g. Hyderabad">
+
+                    </div>
+
+
+                    <select name="job_type">
+
+                        <option value="">
+                            All Types
+                        </option>
+
+                        <option value="Internship" {% if job_type=="Internship" %} selected {% endif %}>
+                            Internship
+                        </option>
+
+                        <option value="Full Time" {% if job_type=="Full Time" %} selected {% endif %}>
+                            Full Time
+                        </option>
+
+                    </select>
+
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="search-suggestions">
+
+                <span>Popular searches:</span>
+
+                <a href="/jobs?search=Python">
+                    Python
+                </a>
+
+                <a href="/jobs?search=Data Science">
+                    Data Science
+                </a>
+
+                <a href="/jobs?search=AI">
+                    AI / ML
+                </a>
+
+                <a href="/jobs?search=Web">
+                    Web Development
+                </a>
+
+                <a href="/jobs?search=Java">
+                    Java
+                </a>
+
+                <a href="/jobs?job_type=Internship">
+                    Internships
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <main class="opportunity-area">
+
+        <div class="opportunity-header">
+
+            <div>
+
+                <span>
+                    EXPLORE
+                </span>
+
+                <h2>
+
+                    {% if search or location %}
+
+                    Search Results
+
+                    {% else %}
+
+                    Latest Opportunities
+
+                    {% endif %}
+
+                </h2>
+
+                <p>
+                    Find your next step with CareerNest.
+                </p>
+
+            </div>
+
+
+            <div class="result-counter">
+
+                <strong>
+                    {{ jobs|length }}
+                </strong>
+
+                <span>
+                    results
+                </span>
+
+            </div>
+
+        </div>
+
+
+        {% if jobs %}
+
+        <div class="opportunities-grid">
+
+            {% for job in jobs %}
+
+            <div class="opportunity-card">
+
+                <div class="card-top">
+
+                    <div class="company-letter">
+                        {{ job["company"][0] }}
+                    </div>
+
+                    <span class="type-badge">
+                        {{ job["job_type"] }}
+                    </span>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <h3>
+                        {{ job["title"] }}
+                    </h3>
+
+                    <div class="company">
+                        🏢 {{ job["company"] }}
+                    </div>
+
+                    <div class="location">
+                        📍 {{ job["location"] }}
+                    </div>
+
+                    <p>
+                        {{ job["description"] }}
+                    </p>
+
+                </div>
+
+
+                <div class="card-bottom">
+
+                    <span>
+                        ✦ Career Opportunity
+                    </span>
+
+                    <a href="/apply/{{ job['id'] }}">
+                        Apply →
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div>
+                🔍
+            </div>
+
+            <h2>
+                No opportunities found
+            </h2>
+
+            <p>
+                Try another job role, company, skill or location.
+            </p>
+
+            <a href="/jobs">
+                View All Opportunities
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+
+            <div class="brand-logo">
+                CN
+            </div>
+
+            <strong>
+                CareerNest
+            </strong>
+
+        </div>
+
+        <p>
+            Student Internship & Job Portal
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

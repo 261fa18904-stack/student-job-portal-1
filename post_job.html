@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Post Opportunity | CareerNest
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="apply-page">
+
+
+    <header class="jobs-nav">
+
+        <a href="/" class="brand">
+
+            <div class="brand-logo">
+                CN
+            </div>
+
+            <div>
+
+                <strong>
+                    CareerNest
+                </strong>
+
+                <small>
+                    Student Career Portal
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <div class="nav-menu">
+
+            <a href="/jobs">
+                Find Jobs
+            </a>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <div class="post-layout">
+
+
+        <div class="post-intro">
+
+            <div class="post-logo">
+                CN
+            </div>
+
+            <span>
+                FOR COMPANIES
+            </span>
+
+            <h1>
+                Find your next
+                great candidate.
+            </h1>
+
+            <p>
+                Share your internship or job opportunity
+                with talented students and freshers.
+            </p>
+
+            <div class="post-benefits">
+
+                <div>
+                    ✓ Reach student talent
+                </div>
+
+                <div>
+                    ✓ Post internships
+                </div>
+
+                <div>
+                    ✓ Post full-time jobs
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="post-form-card">
+
+            <div class="application-heading">
+
+                <span>
+                    CREATE OPPORTUNITY
+                </span>
+
+                <h2>
+                    Post a new position.
+                </h2>
+
+                <p>
+                    Add the details candidates need to know.
+                </p>
+
+            </div>
+
+
+            <form method="POST">
+
+                <div class="field">
+
+                    <label>
+                        Job / Internship Title
+                    </label>
+
+                    <input type="text" name="title" placeholder="Example: Python Developer Intern" required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Company Name
+                    </label>
+
+                    <input type="text" name="company" placeholder="Company name" required>
+
+                </div>
+
+
+                <div class="two-columns">
+
+                    <div class="field">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input type="text" name="location" placeholder="Hyderabad / Remote" required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Opportunity Type
+                        </label>
+
+                        <select name="job_type" required>
+
+                            <option value="">
+                                Select Type
+                            </option>
+
+                            <option value="Internship">
+                                Internship
+                            </option>
+
+                            <option value="Full Time">
+                                Full Time
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Opportunity Description
+                    </label>
+
+                    <textarea name="description" rows="7"
+                        placeholder="Describe the role, required skills and responsibilities..." required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="submit-application">
+
+                    Publish Opportunity →
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

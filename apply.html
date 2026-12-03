@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Apply | CareerNest
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="apply-page">
+
+
+    <header class="jobs-nav">
+
+        <a href="/" class="brand">
+
+            <div class="brand-logo">
+                CN
+            </div>
+
+            <div>
+
+                <strong>
+                    CareerNest
+                </strong>
+
+                <small>
+                    Student Career Portal
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <div class="nav-menu">
+
+            <a href="/jobs">
+                Find Jobs
+            </a>
+
+            <a href="/">
+                Home
+            </a>
+
+            {% if session.get("user_id") %}
+
+            <a href="/logout">
+                Logout
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    {% if submitted %}
+
+    <div class="success-page">
+
+        <div class="success-card">
+
+            <div class="success-logo">
+                ✓
+            </div>
+
+            <span>
+                APPLICATION RECEIVED
+            </span>
+
+            <h1>
+                You're officially on your way! 🎉
+            </h1>
+
+            <p>
+                Your application for
+                <strong>{{ job["title"] }}</strong>
+                at
+                <strong>{{ job["company"] }}</strong>
+                has been submitted successfully.
+            </p>
+
+            <div class="success-details">
+
+                <div>
+                    <span>STATUS</span>
+                    <strong>Application Submitted</strong>
+                </div>
+
+                <div>
+                    <span>OPPORTUNITY</span>
+                    <strong>{{ job["title"] }}</strong>
+                </div>
+
+            </div>
+
+            <a href="/jobs" class="form-button success-button">
+
+                Explore More Opportunities →
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="application-layout">
+
+
+        <!-- JOB SUMMARY -->
+
+        <aside class="application-summary">
+
+            <div class="summary-logo">
+                {{ job["company"][0] }}
+            </div>
+
+            <span class="summary-type">
+                {{ job["job_type"] }}
+            </span>
+
+            <h1>
+                {{ job["title"] }}
+            </h1>
+
+            <h3>
+                {{ job["company"] }}
+            </h3>
+
+            <p>
+                📍 {{ job["location"] }}
+            </p>
+
+            <div class="summary-line"></div>
+
+            <span class="about-label">
+                ABOUT THIS OPPORTUNITY
+            </span>
+
+            <p class="summary-description">
+                {{ job["description"] }}
+            </p>
+
+            <div class="application-tip">
+
+                💡
+
+                <div>
+
+                    <strong>
+                        Application Tip
+                    </strong>
+
+                    <p>
+                        Highlight your skills and explain
+                        why you are suitable for this role.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- APPLICATION FORM -->
+
+        <section class="application-box">
+
+            <div class="application-heading">
+
+                <span>
+                    APPLICATION FORM
+                </span>
+
+                <h2>
+                    Tell us about yourself.
+                </h2>
+
+                <p>
+                    Complete your profile to apply for this opportunity.
+                </p>
+
+            </div>
+
+
+            <form method="POST">
+
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+                        <span>01</span>
+
+                        <div>
+                            <strong>Personal Information</strong>
+
+                            <small>
+                                Basic contact details
+                            </small>
+                        </div>
+                    </div>
+
+
+                    <div class="two-columns">
+
+                        <div class="field">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input type="text" name="name" placeholder="Your full name" required>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <input type="email" name="email" placeholder="you@example.com" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Phone Number
+                        </label>
+
+                        <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span>02</span>
+
+                        <div>
+
+                            <strong>
+                                Education
+                            </strong>
+
+                            <small>
+                                Tell us about your studies
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            College / University
+                        </label>
+
+                        <input type="text" name="college" placeholder="Enter your college name" required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Degree / Branch
+                        </label>
+
+                        <input type="text" name="branch" placeholder="Example: B.Tech AI & DS" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span>03</span>
+
+                        <div>
+
+                            <strong>
+                                Skills & Resume
+                            </strong>
+
+                            <small>
+                                Showcase your abilities
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Technical Skills
+                        </label>
+
+                        <input type="text" name="skills" placeholder="Python, HTML, CSS, SQL..." required>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Resume Link
+                        </label>
+
+                        <input type="url" name="resume" placeholder="Google Drive / LinkedIn / Resume URL" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span>04</span>
+
+                        <div>
+
+                            <strong>
+                                Cover Letter
+                            </strong>
+
+                            <small>
+                                Introduce yourself
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Why are you interested in this opportunity?
+                        </label>
+
+                        <textarea name="cover_letter" rows="6"
+                            placeholder="Write a short introduction about yourself and why you are interested..."
+                            required></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-submit">
+
+                    <p>
+                        🔒 Your information is submitted securely.
+                    </p>
+
+                    <button type="submit" class="submit-application">
+
+                        Submit Application →
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+    </div>
+
+    {% endif %}
+
+
+</body>
+
+</html>

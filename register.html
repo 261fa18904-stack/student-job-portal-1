@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | CareerNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-side register-side">
+
+            <a href="/" class="auth-logo">
+
+                <div class="brand-logo">
+                    CN
+                </div>
+
+                <strong>CareerNest</strong>
+
+            </a>
+
+            <div class="auth-message">
+
+                <span>START YOUR JOURNEY</span>
+
+                <h1>
+                    Turn your skills
+                    into opportunities.
+                </h1>
+
+                <p>
+                    Create your free account and discover
+                    internships and jobs made for your career.
+                </p>
+
+                <div class="side-points">
+
+                    <div>✓ 60+ sample opportunities</div>
+                    <div>✓ Student-friendly applications</div>
+                    <div>✓ Search by role or company</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-form-area">
+
+            <a href="/" class="mobile-logo">
+
+                <div class="brand-logo">
+                    CN
+                </div>
+
+                CareerNest
+
+            </a>
+
+            <div class="form-heading">
+
+                <span>CREATE ACCOUNT</span>
+
+                <h2>Join CareerNest ✨</h2>
+
+                <p>
+                    Create your account in less than a minute.
+                </p>
+
+            </div>
+
+
+            <form method="POST">
+
+                <label>Full Name</label>
+
+                <div class="input-field">
+
+                    <span>👤</span>
+
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+
+                </div>
+
+
+                <label>Email Address</label>
+
+                <div class="input-field">
+
+                    <span>✉</span>
+
+                    <input type="email" name="email" placeholder="you@example.com" required>
+
+                </div>
+
+
+                <label>Password</label>
+
+                <div class="input-field">
+
+                    <span>🔒</span>
+
+                    <input type="password" name="password" placeholder="Create a password" required>
+
+                </div>
+
+
+                <label>Choose Account Type</label>
+
+                <div class="role-grid">
+
+                    <label class="role-option">
+
+                        <input type="radio" name="role" value="student" required>
+
+                        <div class="role-content">
+
+                            <span>🎓</span>
+
+                            <strong>Student</strong>
+
+                            <small>
+                                Find jobs & internships
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="role-option">
+
+                        <input type="radio" name="role" value="company">
+
+                        <div class="role-content">
+
+                            <span>🏢</span>
+
+                            <strong>Company</strong>
+
+                            <small>
+                                Post opportunities
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <button class="form-button" type="submit">
+
+                    Create My Account →
+
+                </button>
+
+            </form>
+
+
+            <p class="form-switch">
+
+                Already have an account?
+
+                <a href="/login">
+                    Sign In
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

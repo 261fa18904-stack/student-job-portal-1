@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerNest | Student Career Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="home-page">
+
+    <nav class="main-nav">
+
+        <a href="/" class="brand">
+
+            <div class="brand-logo">
+                CN
+            </div>
+
+            <div>
+                <strong>CareerNest</strong>
+                <small>Student Career Portal</small>
+            </div>
+
+        </a>
+
+        <div class="nav-menu">
+
+            <a href="/">Home</a>
+
+            <a href="/jobs">Find Jobs</a>
+
+            {% if session.get("user_id") %}
+
+            <a href="/post-job">Post Opportunity</a>
+            <a href="/logout">Logout</a>
+
+            {% else %}
+
+            <a href="/login">Login</a>
+
+            <a href="/register" class="nav-button">
+                Get Started
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <section class="home-hero">
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                ✦ BUILT FOR STUDENT CAREERS
+            </div>
+
+            <h1>
+                Your skills.
+                <br>
+                Your opportunity.
+                <br>
+                <span>Your future.</span>
+            </h1>
+
+            <p>
+                Discover internships and job opportunities designed
+                to help students and freshers take their first step
+                into the professional world.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/jobs" class="primary-button">
+                    Explore Opportunities →
+                </a>
+
+                <a href="/register" class="secondary-button">
+                    Create Free Account
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="floating-logo">
+                CN
+            </div>
+
+            <span>CAREERNEST</span>
+
+            <h2>
+                Find your
+                <strong>next move.</strong>
+            </h2>
+
+            <div class="mini-search">
+                🔍 Search your dream role
+            </div>
+
+            <div class="mini-search">
+                📍 Choose your location
+            </div>
+
+            <a href="/jobs">
+                Start Searching →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="stats-section">
+
+        <div class="stat-box">
+
+            <strong>{{ job_count }}+</strong>
+
+            <span>Opportunities</span>
+
+        </div>
+
+        <div class="stat-box">
+
+            <strong>{{ internship_count }}+</strong>
+
+            <span>Internships</span>
+
+        </div>
+
+        <div class="stat-box">
+
+            <strong>{{ company_count }}+</strong>
+
+            <span>Companies</span>
+
+        </div>
+
+        <div class="stat-box">
+
+            <strong>100%</strong>
+
+            <span>Student Focused</span>
+
+        </div>
+
+    </section>
+
+
+    <section class="home-features">
+
+        <div class="section-title">
+
+            <span>HOW IT WORKS</span>
+
+            <h2>
+                Everything you need to start your career.
+            </h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-number">01</div>
+
+                <div class="feature-icon">🔎</div>
+
+                <h3>Discover</h3>
+
+                <p>
+                    Search opportunities by job role,
+                    company, skill or location.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-number">02</div>
+
+                <div class="feature-icon">📄</div>
+
+                <h3>Apply</h3>
+
+                <p>
+                    Submit your profile and application
+                    directly through the portal.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-number">03</div>
+
+                <div class="feature-icon">🚀</div>
+
+                <h3>Grow</h3>
+
+                <p>
+                    Explore opportunities and move
+                    closer to your career goals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            <div class="brand-logo">CN</div>
+
+            <div>
+                <strong>CareerNest</strong>
+                <small>Student Internship & Job Portal</small>
+            </div>
+        </div>
+
+        <p>
+            © 2026 CareerNest. Built for students and freshers.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
